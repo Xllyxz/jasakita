@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JasaKita - Agency Digital & Konsultan</title>
+    
+    <!-- FAVICON -->
+    <link rel="icon" href="logo.png">
+
+    <!-- 1. BOOTSTRAP CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- 2. FONTAWESOME -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- 3. GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- 4. AOS ANIMATION -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- CSS CUSTOM -->
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-light);
+            padding-top: 80px;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+            padding: 15px 0;
+            transition: all 0.3s;
+        }
+        .navbar-brand {
+            font-weight: 800;
+            color: var(--primary-color) !important;
+            font-size: 1.5rem;
+            letter-spacing: -1px;
+            display: flex;       
+            align-items: center; 
+        }
+        .navbar-brand img {
+            height: 45px;       
+            width: auto;        
+            margin-right: 5px;  
+            border-radius: 8px; 
+        }
+        .nav-link {
+            font-weight: 500;
+            color: #64748b !important;
+            margin: 0 10px;
+            transition: 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color) !important;
+        }
+
+        /* --- Page Sections --- */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.6s ease-out;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            border-radius: 0 0 60px 60px;
+            margin-top: -80px;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--text-dark);
+        }
+        .hero-blob {
+            position: absolute;
+            background: rgba(37, 99, 235, 0.1);
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+        }
+        
+        /* --- Cards --- */
+        .hover-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            transition: all 0.4s;
+            border: 1px solid rgba(0,0,0,0.05);
+            height: 100%;
+        }
+        .hover-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.15);
+            border-color: var(--primary-color);
+        }
+        .icon-box {
+            width: 80px;
+            height: 80px;
+            background: #eff6ff;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: var(--primary-color);
+            font-size: 32px;
+        }
+        .hover-card:hover .icon-box {
+            background: var(--primary-color);
+            color: white;
+            transform: rotate(10deg);
+        }
+
+        /* --- Portfolio Card Styling --- */
+        .portfolio-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            height: 100%;
+            cursor: pointer; /* Menunjukkan bisa diklik */
+        }
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .portfolio-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+        .portfolio-card:hover .portfolio-img {
+            transform: scale(1.05);
+        }
+        .portfolio-content {
+            padding: 20px;
+        }
+        .badge-cat {
+            font-size: 0.75rem;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #eff6ff;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+        /* Click Hint Overlay */
+        .portfolio-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(37, 99, 235, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: 0.3s;
+            color: white;
+            font-weight: bold;
+            z-index: 2;
+        }
+        .portfolio-card:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        /* --- Pricing Section --- */
+        .pricing-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 30px;
+            transition: 0.4s;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .pricing-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+            border-color: var(--primary-color);
+        }
+        .popular-badge {
+            background: var(--primary-color);
+            color: white;
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            transform: rotate(45deg);
+            padding: 5px 40px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .price-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin: 20px 0;
+        }
+        .feature-list li {
+            margin-bottom: 12px;
+            color: #475569;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+        }
+        .feature-list i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+
+        /* --- Chat Widget --- */
+        .chat-widget-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+            z-index: 9999;
+            transition: 0.3s;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 99, 235, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+        }
+
+        .chat-box {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 380px;
+            height: 500px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            z-index: 9999;
+            display: none; /* Default sembunyi */
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+            animation: slideUp 0.4s ease;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .message {
+            max-width: 85%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            position: relative;
+            word-wrap: break-word;
+        }
+        .bot-message { background: white; border-bottom-left-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .user-message { background: var(--primary-color); color: white; border-bottom-right-radius: 4px; align-self: flex-end; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2); }
+        
+        .typing-indicator {
+            font-size: 0.8rem; color: #64748b; margin-left: 10px; display: none;
+        }
+
+        /* --- Project Detail Modal --- */
+        .project-before-after {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .ba-label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .testimonial-box {
+            background: #f8f9fa;
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 0 10px 10px 0;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <!-- BAGIAN LOGO -->
+            <a class="navbar-brand" href="#" onclick="showPage('home')">
+                <img src="logo.png" alt="Logo JasaKita" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"> 
+                <i class="fas fa-bolt me-2" style="display:none;"></i>
+                JasaKita.
+            </a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" onclick="showPage('home')">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="showPage('services')">Layanan</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="showPage('portfolio')">Portofolio</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="showPage('pricing')">Harga</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="showPage('contact')">Kontak</a></li>
+                    <li class="nav-item ms-lg-2">
+                         <a class="nav-link fw-bold text-primary" href="#" data-bs-toggle="modal" data-bs-target="#aiToolModal">
+                            <i class="fas fa-magic me-1"></i>Magic Tools ✨
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <button class="btn btn-primary rounded-pill px-4 py-2 fw-bold shadow-sm" onclick="toggleChat()">Tanya AI</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HALAMAN BERANDA -->
+    <div id="home" class="page-section active">
+        <section class="hero-section">
+            <div class="hero-blob" style="top: -10%; left: -10%; width: 500px; height: 500px;"></div>
+            <div class="hero-blob" style="bottom: -10%; right: -10%; width: 400px; height: 400px; background: rgba(59, 130, 246, 0.1);"></div>
+            <div class="container position-relative" style="z-index: 2;">
+                <div class="row align-items-center">
+                    <div class="col-lg-6" data-aos="fade-right" data-aos-duration="1000">
+                        <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill mb-3 border border-primary border-opacity-25">
+                            <i class="fas fa-star me-1"></i> Agency Digital #1 Pilihan Mahasiswa
+                        </span>
+                        <h1 class="hero-title mb-4">Ubah Ide Anda Menjadi <br> Karya Digital.</h1>
+                        <p class="lead text-muted mb-5">Solusi all-in-one untuk Desain Grafis, Optimasi SEO, dan Administrasi Dokumen. Sekarang didukung oleh AI canggih!</p>
+                        <div class="d-flex gap-3">
+                            <button class="btn btn-primary btn-lg rounded-pill px-5 shadow-lg" onclick="showPage('pricing')">Lihat Paket</button>
+                            <button class="btn btn-outline-primary btn-lg rounded-pill px-5 bg-white" data-bs-toggle="modal" data-bs-target="#aiToolModal">
+                                <i class="fas fa-magic me-2"></i>Coba AI Tools
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 text-center" data-aos="fade-left" data-aos-duration="1200">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" class="img-fluid rounded-4 shadow-lg rotate-hover" alt="Tim Agency Profesional">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-4 text-center">
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+                            <h2 class="fw-bold text-primary display-5">500+</h2>
+                            <p class="text-muted">Proyek Selesai</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+                            <h2 class="fw-bold text-primary display-5">98%</h2>
+                            <p class="text-muted">Kepuasan Klien</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                        <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+                            <h2 class="fw-bold text-primary display-5">24/7</h2>
+                            <p class="text-muted">Support AI Cerdas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- HALAMAN LAYANAN -->
+    <div id="services" class="page-section">
+        <div class="container py-5">
+            <div class="text-center mb-5" data-aos="fade-down">
+                <span class="text-primary fw-bold text-uppercase ls-2">Layanan Kami</span>
+                <h2 class="fw-bold display-5 mt-2">Apa yang Kami Kerjakan?</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="hover-card text-center">
+                        <div class="icon-box"><i class="fas fa-pen-nib"></i></div>
+                        <h3 class="h4 fw-bold mb-3">Creative Design</h3>
+                        <p class="text-muted mb-4">Logo, Banner, Feed Instagram, hingga UI Website.</p>
+                        <button class="btn btn-outline-primary rounded-pill btn-sm" onclick="openChatWithContext('Tanya tentang harga desain logo')">Konsultasi Desain</button>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="hover-card text-center">
+                        <div class="icon-box"><i class="fas fa-chart-line"></i></div>
+                        <h3 class="h4 fw-bold mb-3">SEO Specialist</h3>
+                        <p class="text-muted mb-4">Optimasi Website Google.</p>
+                        <button class="btn btn-outline-primary rounded-pill btn-sm" onclick="openChatWithContext('Bagaimana cara SEO bekerja?')">Konsultasi SEO</button>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="hover-card text-center">
+                        <div class="icon-box"><i class="fas fa-file-alt"></i></div>
+                        <h3 class="h4 fw-bold mb-3">Dokumen & Admin</h3>
+                        <p class="text-muted mb-4">Input Data, Skripsi, PPT.</p>
+                        <button class="btn btn-outline-primary rounded-pill btn-sm" onclick="openChatWithContext('Saya butuh jasa ketik skripsi')">Konsultasi Admin</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN PORTOFOLIO (INTERAKTIF) -->
+    <div id="portfolio" class="page-section">
+        <div class="container py-5">
+            <div class="text-center mb-5" data-aos="fade-down">
+                <span class="text-primary fw-bold text-uppercase ls-2">Portofolio Kami</span>
+                <h2 class="fw-bold display-5 mt-2">Karya & Klien Terpercaya</h2>
+                <p class="text-muted">Klik pada proyek untuk melihat detail studi kasus, Before/After, dan Testimoni.</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Project 1: Branding -->
+                <div class="col-md-4 col-sm-6" data-aos="fade-up">
+                    <div class="portfolio-card" onclick="openProject('branding_kopi')">
+                        <div class="portfolio-overlay"><i class="fas fa-search-plus fa-2x"></i></div>
+                        <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=600&q=80" class="portfolio-img" alt="Kopi Senja">
+                        <div class="portfolio-content">
+                            <span class="badge-cat">Branding & Sosmed</span>
+                            <h5 class="fw-bold">Kopi Senja</h5>
+                            <p class="text-muted small">Rebranding total untuk coffee shop lokal agar lebih kekinian.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 2: Web Dev -->
+                <div class="col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="portfolio-card" onclick="openProject('web_techstart')">
+                        <div class="portfolio-overlay"><i class="fas fa-search-plus fa-2x"></i></div>
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" class="portfolio-img" alt="TechStart Website">
+                        <div class="portfolio-content">
+                            <span class="badge-cat">Web Development</span>
+                            <h5 class="fw-bold">TechStart Corp</h5>
+                            <p class="text-muted small">Website profil perusahaan yang cepat dan responsif.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 3: SEO -->
+                <div class="col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="portfolio-card" onclick="openProject('seo_hijab')">
+                        <div class="portfolio-overlay"><i class="fas fa-search-plus fa-2x"></i></div>
+                        <img src="https://images.unsplash.com/photo-1557838923-2985c318be48?auto=format&fit=crop&w=600&q=80" class="portfolio-img" alt="HijabChic SEO">
+                        <div class="portfolio-content">
+                            <span class="badge-cat">SEO & Marketing</span>
+                            <h5 class="fw-bold">HijabChic Store</h5>
+                            <p class="text-muted small">Strategi SEO untuk toko online fashion muslimah.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 4: Admin -->
+                <div class="col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="portfolio-card" onclick="openProject('admin_data')">
+                        <div class="portfolio-overlay"><i class="fas fa-search-plus fa-2x"></i></div>
+                        <img src="https://images.unsplash.com/photo-1512486130939-2c4f79935e4f?auto=format&fit=crop&w=600&q=80" class="portfolio-img" alt="Admin Dokumen">
+                        <div class="portfolio-content">
+                            <span class="badge-cat">Administrasi</span>
+                            <h5 class="fw-bold">Data Entry Proyek</h5>
+                            <p class="text-muted small">Rekapitulasi data penjualan tahunan (10.000 baris).</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 5: UI/UX -->
+                <div class="col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="portfolio-card" onclick="openProject('ui_travel')">
+                        <div class="portfolio-overlay"><i class="fas fa-search-plus fa-2x"></i></div>
+                        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=600&q=80" class="portfolio-img" alt="App UI">
+                        <div class="portfolio-content">
+                            <span class="badge-cat">UI/UX Design</span>
+                            <h5 class="fw-bold">TravelGo App</h5>
+                            <p class="text-muted small">Redesign tampilan aplikasi travel agar user-friendly.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN HARGA -->
+    <div id="pricing" class="page-section">
+        <div class="container py-5">
+            <div class="text-center mb-5" data-aos="zoom-in">
+                <span class="text-primary fw-bold text-uppercase">Investasi Cerdas</span>
+                <h2 class="fw-bold display-5 mt-2">Pilih Paket Sesuai Kebutuhan</h2>
+                <p class="text-muted">Transparan. Tanpa biaya tersembunyi.</p>
+            </div>
+            <div class="row g-4 align-items-stretch">
+                <!-- Paket 1 -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="pricing-card">
+                        <h5 class="fw-bold text-muted">STARTER</h5>
+                        <div class="price-value">50k <small>/proyek</small></div>
+                        <p class="text-muted small mb-4">Cocok untuk tugas kuliah.</p>
+                        <ul class="list-unstyled feature-list mb-auto">
+                            <li><i class="fas fa-check-circle"></i> Ketik Dokumen (15 Hal)</li>
+                            <li><i class="fas fa-check-circle"></i> Revisi Ringan 1x</li>
+                        </ul>
+                        <button class="btn btn-outline-dark w-100 rounded-pill mt-4" onclick="openChatWithContext('Saya mau ambil paket STARTER')">Pilih Paket</button>
+                    </div>
+                </div>
+                <!-- Paket 2 -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="pricing-card" style="border-color: var(--primary-color); background: #f8fbff;">
+                        <div class="popular-badge">LARIS</div>
+                        <h5 class="fw-bold text-primary">BUSINESS</h5>
+                        <div class="price-value">350k <small>/bulan</small></div>
+                        <p class="text-muted small mb-4">Solusi awal untuk branding UMKM.</p>
+                        <ul class="list-unstyled feature-list mb-auto">
+                            <li><i class="fas fa-check-circle"></i> 3 Desain Feed IG</li>
+                            <li><i class="fas fa-check-circle"></i> Copywriting Caption</li>
+                            <li><i class="fas fa-check-circle"></i> Revisi 3x</li>
+                        </ul>
+                        <button class="btn btn-primary w-100 rounded-pill mt-4 shadow" onclick="openChatWithContext('Saya mau ambil paket BUSINESS')">Pilih Paket</button>
+                    </div>
+                </div>
+                <!-- Paket 3 -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="pricing-card">
+                        <h5 class="fw-bold text-muted">PROFESSIONAL</h5>
+                        <div class="price-value">1.5jt <small>/bulan</small></div>
+                        <p class="text-muted small mb-4">Untuk pertumbuhan bisnis agresif.</p>
+                        <ul class="list-unstyled feature-list mb-auto">
+                            <li><i class="fas fa-check-circle"></i> Full Social Media Mgt</li>
+                            <li><i class="fas fa-check-circle"></i> SEO & Artikel Blog</li>
+                        </ul>
+                        <button class="btn btn-outline-primary w-100 rounded-pill mt-4" onclick="openChatWithContext('Saya mau ambil paket PROFESSIONAL')">Pilih Paket</button>
+                    </div>
+                </div>
+                <!-- Paket 4 -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="pricing-card bg-dark text-white border-0">
+                        <h5 class="fw-bold text-white opacity-75">ENTERPRISE</h5>
+                        <div class="price-value text-white">Custom</div>
+                        <p class="opacity-75 small mb-4">Kebutuhan spesifik skala besar.</p>
+                        <ul class="list-unstyled feature-list mb-auto">
+                            <li class="text-white opacity-75"><i class="fas fa-check-circle text-white"></i> Website & App Dev</li>
+                            <li class="text-white opacity-75"><i class="fas fa-check-circle text-white"></i> Sistem Kasir/POS</li>
+                        </ul>
+                        <button class="btn btn-light w-100 rounded-pill mt-4 text-dark fw-bold" onclick="openChatWithContext('Saya butuh layanan Custom Enterprise')">Hubungi Kami</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN KONTAK -->
+    <div id="contact" class="page-section">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center" data-aos="fade-up">
+                    <h2 class="fw-bold display-6 mb-4">Hubungi Kami</h2>
+                    <p class="text-muted mb-5">Siap berdiskusi? Hubungi kami lewat kontak di bawah ini atau isi form.</p>
+                    
+                    <div class="row g-4 mb-5">
+                        <div class="col-md-4">
+                            <div class="p-3 bg-white rounded shadow-sm h-100 border">
+                                <i class="fab fa-whatsapp text-success fa-2x mb-2"></i>
+                                <h6 class="fw-bold mt-2">WhatsApp</h6>
+                                <p class="small text-muted mb-0">0823-4571-821</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 bg-white rounded shadow-sm h-100 border">
+                                <i class="fab fa-instagram text-danger fa-2x mb-2"></i>
+                                <h6 class="fw-bold mt-2">Instagram</h6>
+                                <p class="small text-muted mb-0">@jasakitaindonesia</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 bg-white rounded shadow-sm h-100 border">
+                                <i class="fas fa-envelope text-primary fa-2x mb-2"></i>
+                                <h6 class="fw-bold mt-2">Email</h6>
+                                <p class="small text-muted mb-0" style="font-size: 0.8rem;">jasakita@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card p-5 border-0 shadow-lg rounded-4 text-start bg-white">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold small text-uppercase text-muted">Nama Lengkap</label>
+                                <input type="text" class="form-control form-control-lg bg-light border-0" placeholder="John Doe">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold small text-uppercase text-muted">Email</label>
+                                <input type="email" class="form-control form-control-lg bg-light border-0" placeholder="email@anda.com">
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-bold small text-uppercase text-muted">Pesan</label>
+                            <textarea class="form-control form-control-lg bg-light border-0" rows="4" placeholder="Ceritakan detail kebutuhan Anda..."></textarea>
+                        </div>
+                        <button class="btn btn-primary btn-lg w-100 rounded-pill fw-bold">Kirim Penawaran</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PORTOFOLIO DETAIL (Pop-up) -->
+    <div class="modal fade" id="portfolioModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+                <div class="modal-header bg-primary text-white border-0">
+                    <h5 class="modal-title fw-bold" id="modalProjectTitle">Project Title</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="badge bg-primary me-2" id="modalCategory">Category</span>
+                            <span class="text-muted small" id="modalClient">Client Name</span>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h6 class="fw-bold text-primary">Tantangan:</h6>
+                            <p class="text-muted" id="modalChallenge">Deskripsi masalah...</p>
+                            
+                            <h6 class="fw-bold text-primary mt-3">Solusi Kami:</h6>
+                            <p class="text-muted" id="modalSolution">Deskripsi solusi...</p>
+                        </div>
+
+                        <!-- Before After Section -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-6">
+                                <div class="project-before-after">
+                                    <span class="ba-label bg-secondary">BEFORE</span>
+                                    <img src="" id="modalImgBefore" class="img-fluid w-100" style="height: 150px; object-fit: cover;">
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="project-before-after">
+                                    <span class="ba-label bg-success">AFTER</span>
+                                    <img src="" id="modalImgAfter" class="img-fluid w-100" style="height: 150px; object-fit: cover;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial -->
+                        <div class="testimonial-box">
+                            <p class="mb-2" id="modalTestimonial">"Keren banget hasilnya!"</p>
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-user-circle fa-2x text-muted me-2"></i>
+                                <div>
+                                    <small class="fw-bold d-block" id="modalTestimonialName">Nama Klien</small>
+                                    <small class="text-muted" style="font-size: 0.7rem;">Owner</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer bg-light border-0">
+                        <button type="button" class="btn btn-secondary rounded-pill btn-sm" data-bs-dismiss="modal">Tutup</button>
+                        <button type="button" class="btn btn-primary rounded-pill btn-sm" onclick="openChatWithContext('Saya mau hasil seperti di portofolio ini')">Mau Seperti Ini!</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL MAGIC TOOLS -->
+    <div class="modal fade" id="aiToolModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="modal-header bg-primary text-white border-0">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-magic me-2"></i>Magic Copywriter ✨</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="row g-0">
+                        <div class="col-md-5 bg-light p-4 d-flex flex-column justify-content-center border-end">
+                            <h4 class="fw-bold mb-3 text-primary">Coba Demo Gratis!</h4>
+                            <p class="text-muted small">Agency kami menggunakan teknologi AI terbaru. Masukkan detail brand Anda, dan lihat keajaibannya.</p>
+                            <div class="mt-3">
+                                <small class="text-uppercase fw-bold text-muted" style="font-size: 10px;">Powered by</small><br>
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 mt-1">Google Gemini 2.5</span>
+                            </div>
+                        </div>
+                        <div class="col-md-7 p-4">
+                            <form id="aiToolForm">
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold text-muted">Nama Brand / Produk</label>
+                                    <input type="text" id="brandName" class="form-control" placeholder="Contoh: Kopi Senja" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold text-muted">Deskripsi Singkat</label>
+                                    <input type="text" id="brandDesc" class="form-control" placeholder="Contoh: Kopi susu gula aren kekinian" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label small fw-bold text-muted">Tone / Gaya Bahasa</label>
+                                    <select id="brandTone" class="form-select">
+                                        <option value="Santai & Gaul">Santai & Gaul</option>
+                                        <option value="Profesional & Elegan">Profesional & Elegan</option>
+                                        <option value="Lucu & Humoris">Lucu & Humoris</option>
+                                        <option value="Mewah & Eksklusif">Mewah & Eksklusif</option>
+                                    </select>
+                                </div>
+                                <button type="button" class="btn btn-primary w-100 rounded-pill fw-bold" onclick="generateCopy()">
+                                    <i class="fas fa-wand-magic-sparkles me-2"></i>Buat Caption & Slogan
+                                </button>
+                            </form>
+                            <div id="aiLoading" class="text-center mt-3" style="display: none;">
+                                <div class="spinner-border text-primary spinner-border-sm" role="status"></div>
+                                <small class="ms-2 text-muted">AI sedang berpikir...</small>
+                            </div>
+                            <div id="aiResult" class="generated-result mt-3 shadow-inset"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHATBOT WIDGET -->
+    <div class="chat-widget-btn" onclick="toggleChat()">
+        <i class="fas fa-robot"></i>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+        <div class="chat-header">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-brain me-2"></i>
+                <div>
+                    <div class="fw-bold">AI Assistant</div>
+                    <div style="font-size: 11px; opacity: 0.8;">Online • Gemini Powered</div>
+                </div>
+            </div>
+            <button type="button" class="btn-close btn-close-white" onclick="toggleChat()"></button>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="message bot-message">
+                Hai! 👋 Saya AI cerdas dari JasaKita. <br>
+                Saya bisa jelaskan detail harga, layanan, atau bantu konsultasi ide bisnis kamu. Tanya apa saja!
+            </div>
+            <div class="typing-indicator" id="typingIndicator">
+                AI sedang mengetik... <i class="fas fa-circle-notch fa-spin"></i>
+            </div>
+        </div>
+        <div class="p-3 bg-white border-top">
+            <div class="input-group">
+                <input type="text" id="userInput" class="form-control border-0 bg-light rounded-start-pill ps-4" placeholder="Ketik pesan..." onkeypress="handleEnter(event)">
+                <button class="btn btn-primary rounded-end-pill px-4" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Init Animation
+        AOS.init({ once: true });
+
+        // API Config
+        const API_KEY = "AIzaSyCYi3rv_24eUjWsb5TWvI-PQASz8nGbyRU"; 
+        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${API_KEY}`;
+
+        // Page Logic
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        // --- PORTFOLIO DATA & LOGIC ---
+        const portfolioData = {
+            'branding_kopi': {
+                title: 'Rebranding Kopi Senja',
+                category: 'Branding',
+                client: 'Kopi Senja Jakarta',
+                challenge: 'Klien memiliki produk kopi yang enak tapi identitas visual (logo & feeds) terlihat kuno dan tidak menarik minat anak muda.',
+                solution: 'Kami merancang ulang logo menjadi lebih modern-minimalis dan membuat template feed Instagram yang aesthetic dengan tone warna hangat.',
+                testimonial: 'Omzet naik 30% di bulan pertama setelah ganti logo. Feed IG jadi rapi banget!',
+                clientName: 'Budi Santoso',
+                imgBefore: 'https://images.unsplash.com/photo-1517260739337-6799d239ce83?auto=format&fit=crop&w=400&q=60', // Placeholder Old Cafe
+                imgAfter: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=400&q=80' // New Cafe
+            },
+            'web_techstart': {
+                title: 'Website Profile TechStart',
+                category: 'Web Development',
+                client: 'TechStart Corp',
+                challenge: 'Perusahaan teknologi tapi tidak punya website resmi, membuat calon investor ragu akan kredibilitasnya.',
+                solution: 'Membangun website responsif one-page dengan Bootstrap yang menampilkan portofolio dan kontak perusahaan secara profesional.',
+                testimonial: 'Website sangat cepat dan desainnya futuristik. Klien jadi lebih percaya.',
+                clientName: 'Sarah Wijaya',
+                imgBefore: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=400&q=60', // Code messy
+                imgAfter: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=400&q=80' // Clean Web
+            },
+            'seo_hijab': {
+                title: 'Optimasi SEO HijabChic',
+                category: 'SEO Specialist',
+                client: 'HijabChic Store',
+                challenge: 'Website toko online sepi pengunjung meski produk bagus. Kalah bersaing di halaman pencarian Google.',
+                solution: 'Riset keyword "jilbab instan murah", optimasi on-page, dan perbaikan kecepatan loading website.',
+                testimonial: 'Sekarang kalau cari jilbab di Google, web kami muncul di halaman 1. Traffic naik drastis!',
+                clientName: 'Rina Marlina',
+                imgBefore: 'https://images.unsplash.com/photo-1556155092-490a1ba16284?auto=format&fit=crop&w=400&q=60', // Low Graph
+                imgAfter: 'https://images.unsplash.com/photo-1557838923-2985c318be48?auto=format&fit=crop&w=400&q=80' // High Graph
+            },
+            'admin_data': {
+                title: 'Rekapitulasi Data Tahunan',
+                category: 'Administrasi',
+                client: 'PT Maju Bersama',
+                challenge: 'Data penjualan 3 tahun terakhir berantakan dalam ribuan kertas nota fisik.',
+                solution: 'Digitalisasi data manual ke Excel dengan format pivot table untuk memudahkan analisa.',
+                testimonial: 'Kerjanya cepat dan teliti. 5000 data selesai dalam 3 hari tanpa error.',
+                clientName: 'Pak Hartono',
+                imgBefore: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=400&q=60', // Paperwork
+                imgAfter: 'https://images.unsplash.com/photo-1512486130939-2c4f79935e4f?auto=format&fit=crop&w=400&q=80' // Excel
+            },
+            'ui_travel': {
+                title: 'Redesign UI TravelGo',
+                category: 'UI/UX Design',
+                client: 'TravelGo Startup',
+                challenge: 'User banyak yang bingung saat mau booking tiket karena tampilan aplikasi yang rumit.',
+                solution: 'Menyederhanakan user flow dan membuat desain antarmuka yang bersih dan intuitif.',
+                testimonial: 'Booking tiket jadi lebih mudah, komplain user berkurang 80%.',
+                clientName: 'Andi Pratama',
+                imgBefore: 'https://images.unsplash.com/photo-1555421689-d68471e189f2?auto=format&fit=crop&w=400&q=60', // Complex Code
+                imgAfter: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=400&q=80' // Clean UI
+            }
+        };
+
+        function openProject(projectId) {
+            const data = portfolioData[projectId];
+            if (!data) return;
+
+            // Populate Modal
+            document.getElementById('modalProjectTitle').innerText = data.title;
+            document.getElementById('modalCategory').innerText = data.category;
+            document.getElementById('modalClient').innerText = data.client;
+            document.getElementById('modalChallenge').innerText = data.challenge;
+            document.getElementById('modalSolution').innerText = data.solution;
+            document.getElementById('modalTestimonial').innerText = `"${data.testimonial}"`;
+            document.getElementById('modalTestimonialName').innerText = data.clientName;
+            
+            // Images
+            document.getElementById('modalImgBefore').src = data.imgBefore;
+            document.getElementById('modalImgAfter').src = data.imgAfter;
+
+            // Show Modal
+            const myModal = new bootstrap.Modal(document.getElementById('portfolioModal'));
+            myModal.show();
+        }
+
+        // --- CHATBOT LOGIC ---
+        const chatBox = document.getElementById('chatBox');
+        const chatBody = document.getElementById('chatBody');
+        const userInput = document.getElementById('userInput');
+        const typingIndicator = document.getElementById('typingIndicator');
+
+        function toggleChat() {
+            chatBox.style.display = (chatBox.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        function openChatWithContext(msg) {
+            toggleChat();
+            userInput.value = msg;
+            sendMessage();
+        }
+
+        function handleEnter(e) {
+            if (e.key === 'Enter') sendMessage();
+        }
+
+        function addMessage(text, sender) {
+            const div = document.createElement('div');
+            div.className = `message ${sender === 'user' ? 'user-message' : 'bot-message'}`;
+            div.innerHTML = text
+                .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
+                .replace(/\*(.*?)\*/g, '<i>$1</i>')
+                .replace(/^\* /gm, '• ')
+                .replace(/\n/g, '<br>');
+            chatBody.insertBefore(div, typingIndicator);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        async function callAPI(payload) {
+            const retries = 5;
+            let delay = 1000;
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await response.json();
+                    if(!response.ok) throw new Error(data.error?.message || `HTTP Error: ${response.status}`);
+                    return data;
+                } catch (error) {
+                    const isOverloaded = error.message.includes('overloaded') || error.message.includes('503') || error.message.includes('429');
+                    if (isOverloaded && i < retries - 1) {
+                        console.log(`Busy. Retry in ${delay}ms...`);
+                        await new Promise(r => setTimeout(r, delay));
+                        delay *= 2;
+                        continue;
+                    }
+                    throw error;
+                }
+            }
+        }
+
+        async function sendMessage() {
+            const text = userInput.value.trim();
+            if (!text) return;
+            
+            addMessage(text, 'user');
+            userInput.value = '';
+            typingIndicator.style.display = 'block';
+
+            const context = `
+                Kamu adalah Customer Service AI untuk "JasaKita".
+                Layanan: Desain Grafis, SEO, Admin/Ketik.
+                Harga: Starter (50k), Business (350k), Pro (1.5jt).
+                Kontak: WA 0823-4571-821, IG @jasakitaindonesia.
+                Gaya bicara: Ramah, Profesional, Singkat. Bahasa Indonesia.
+                Pertanyaan User: ${text}
+            `;
+            
+            try {
+                const data = await callAPI({ contents: [{ parts: [{ text: context }] }] });
+                typingIndicator.style.display = 'none';
+                addMessage(data.candidates[0].content.parts[0].text, 'bot');
+            } catch (e) {
+                typingIndicator.style.display = 'none';
+                addMessage("Maaf server sibuk, coba lagi nanti.", 'bot');
+            }
+        }
+
+        // Magic Tools Logic
+        async function generateCopy() {
+            const brand = document.getElementById('brandName').value;
+            const desc = document.getElementById('brandDesc').value;
+            const tone = document.getElementById('brandTone').value;
+            if(!brand || !desc) return alert("Isi nama brand dan deskripsi!");
+
+            document.getElementById('aiLoading').style.display = 'block';
+            document.getElementById('aiResult').style.display = 'none';
+            document.getElementById('aiResult').innerText = '';
+
+            const prompt = `
+                Bertindaklah sebagai Senior Copywriter.
+                Buat 3 slogan catchy dan 1 caption IG untuk brand: ${brand}.
+                Deskripsi: ${desc}.
+                Tone: ${tone}.
+                Format output rapi dengan emoji.
+            `;
+
+            try {
+                const data = await callAPI({ contents: [{ parts: [{ text: prompt }] }] });
+                document.getElementById('aiLoading').style.display = 'none';
+                const resBox = document.getElementById('aiResult');
+                resBox.style.display = 'block';
+                resBox.innerText = data.candidates[0].content.parts[0].text;
+            } catch (e) {
+                document.getElementById('aiLoading').style.display = 'none';
+                alert("Gagal memuat AI.");
+            }
+        }
+    </script>
+</body>
+</html>
